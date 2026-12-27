@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User</title>
+    <script src="Script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Register User</h1>
+        <form id="regID" method="POST">
+            <label for="FIRSTName">First name</label>
+            <input type="text" name="firstname" id="FIRSTName" required>
+            <br><br>
+
+            <label for="LASTNAME">Last name</label>
+            <input type="text" name="lastname" id="LASTNAME" required>
+            <br><br>
+
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" required>
+            <br><br>
+
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required>
+            <br><br>
+
+            <button type="submit">Register</button>
+        </form>
+        <p id="form-status" role="status"></p>
+        <a href="http://localhost:3000/users.html">View registered users</a>
+    </main>
+</body>
+</html>

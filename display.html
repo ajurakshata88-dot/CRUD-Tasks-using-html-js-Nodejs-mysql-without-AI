@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display Methods Practice</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 30px auto; line-height: 1.6; }
+    .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+    button { padding: 8px 12px; cursor: pointer; margin-right: 5px; }
+    .output { background: #f4f4f4; padding: 10px; margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>JS Display & Dialog Practice</h2>
+
+  <!-- 1. textContent & innerHTML -->
+  <div class="box">
+    <h3>1. DOM Manipulation (textContent & innerHTML)</h3>
+    <button onclick="useTextContent()">Test textContent</button>
+    <button onclick="useInnerHTML()">Test innerHTML</button>
+    <div id="dom-output" class="output">Output will appear here...</div>
+  </div>
+
+  <!-- 2. Console Methods -->
+  <div class="box">
+    <h3>2. Browser Console (Press F12 to view)</h3>
+    <button onclick="useConsole()">Log to Console</button>
+  </div>
+
+  <!-- 3. Pop-up Dialogs -->
+  <div class="box">
+    <h3>3. Interactive Dialog Boxes</h3>
+    <button onclick="useAlert()">Test alert()</button>
+    <button onclick="useConfirm()">Test confirm()</button>
+    <button onclick="usePrompt()">Test prompt()</button>
+    <div id="dialog-output" class="output">Dialog result will appear here...</div>
+  </div>
+
+  <!-- 4. document.write() -->
+  <div class="box">
+    <h3>4. document.write() (Warning: Overwrites Page!)</h3>
+    <button onclick="useDocWrite()">Test document.write()</button>
+  </div>
+
+  <script>
+    // 1A. textContent (Plain text only)
+    function useTextContent() {
+      const box = document.getElementById("dom-output");
+      box.textContent = "<b>Hello!</b> Notice the HTML tags are treated as plain text.";
+    }
+
+    // 1B. innerHTML (Renders HTML tags)
+    function useInnerHTML() {
+      const box = document.getElementById("dom-output");
+      box.innerHTML = "<span style='color: green;'><b>Hello!</b> HTML tags are rendered properly.</span>";
+    }
+
+    // 2. console methods
+    function useConsole() {
+      const user = { id: 101, name: "Aarav", role: "Developer" };
+      console.log("Standard log:", "Button clicked!");
+      console.warn("Warning message: Check your inputs.");
+      console.error("Error message: Something went wrong.");
+      console.table(user); // Displays object in a neat table
+    }
+
+    // 3A. alert()
+    function useAlert() {
+      alert("This is a simple alert box!");
+    }
+
+    // 3B. confirm()
+    function useConfirm() {
+      const resultBox = document.getElementById("dialog-output");
+      const userChoice = confirm("Do you want to proceed?");
+      
+      if (userChoice) {
+        resultBox.textContent = "confirm() returned: true (You clicked OK)";
+      } else {
+        resultBox.textContent = "confirm() returned: false (You clicked Cancel)";
+      }
+    }
+
+    // 3C. prompt()
+    function usePrompt() {
+      const resultBox = document.getElementById("dialog-output");
+      const name = prompt("Enter your name:", "Guest");
+
+      if (name === null) {
+        resultBox.textContent = "prompt() returned: null (You clicked Cancel)";
+      } else if (name.trim() === "") {
+        resultBox.textContent = "prompt() returned an empty string.";
+      } else {
+        resultBox.textContent = "Hello, " + name + "!";
+      }
+    }
+
+    // 4. document.write()
+    function useDocWrite() {
+      // Calling this after the page loads replaces the entire HTML document
+      document.write("<h1>Page Overwritten!</h1><p>Refresh the browser (F5) to go back.</p>");
+    }
+  </script>
+
+</body>
+</html>
